@@ -26,7 +26,7 @@ Ob alles davon immer funktioniert? Meistens.
 
 ## Installieren
 
-1. Unter [Releases](../../releases/latest) die `ZetaBrowser-Setup-x.y.z.exe` laden.
+1. Unter [Releases](https://github.com/N4m3n10s/ZetaBrowser/releases/latest) die `ZetaBrowser-Setup-x.y.z.exe` laden.
 2. Ausführen. Installieren oder als portable Version entpacken – deine Entscheidung.
 
 Windows SmartScreen wird meckern, weil der Installer kein gekauftes Code-Signing-Zertifikat hat. Dafür zahle ich für ein Hobbyprojekt kein Geld. „Weitere Informationen“ → „Trotzdem ausführen“, oder halt nicht.
