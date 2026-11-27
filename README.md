@@ -26,8 +26,10 @@ Ob alles davon immer funktioniert? Meistens.
 
 ## Installieren
 
-1. Unter [Releases](https://github.com/N4m3n10s/ZetaBrowser/releases/latest) die `ZetaBrowser-Setup-x.y.z.exe` laden.
-2. Ausführen. Installieren oder als portable Version entpacken – deine Entscheidung.
+1. [**ZetaBrowser-Setup.exe**](https://github.com/N4m3n10s/ZetaBrowser/releases/latest/download/ZetaBrowser-Setup.exe) laden. Das ist ein Online-Installer mit ein paar hundert kB.
+2. Ausführen. Installieren oder als portable Version entpacken – deine Entscheidung. Der Installer holt sich dabei immer die **neueste** Version (etwa 160 MB, Internet nötig) und prüft jede Datei, bevor er sie anfasst.
+
+Derselbe Link funktioniert für immer – es gibt keinen „alten“ Installer, der eine alte Version installiert.
 
 Windows SmartScreen wird meckern, weil der Installer kein gekauftes Code-Signing-Zertifikat hat. Dafür zahle ich für ein Hobbyprojekt kein Geld. „Weitere Informationen“ → „Trotzdem ausführen“, oder halt nicht.
 
@@ -37,11 +39,13 @@ Nur Windows (x64). Mac und Linux gibt es nicht.
 
 Der Browser prüft beim Start selbst, ob hier ein neues Release liegt, und bietet es an. Das ist der einzige Grund, warum es dieses Repo gibt.
 
+Ein Release ist dabei winzig: nur Zetas eigener Code (ein paar hundert kB). Der dicke Brocken – Electron/Chromium und Tor – liegt einmal in einem eigenen `runtime-…`-Release und wird nur neu geladen, wenn sich Electron ändert.
+
 Damit niemand hier Mist unterschieben kann:
 
-- Die Update-Infos (`zeta-update.json`) sind mit Ed25519 signiert. Der öffentliche Schlüssel steckt im Browser, der private nicht hier.
+- Die Update-Infos (`zeta-update.json`) sind doppelt signiert: Ed25519 (prüft der Browser) und ECDSA P-256 (prüft der Installer). Die öffentlichen Schlüssel stecken im Programm, die privaten nicht hier.
 - Jede Datei wird vor der Installation per SHA-256 geprüft.
-- Passt Signatur oder Prüfsumme nicht, wird das Update verworfen. Ende.
+- Passt Signatur oder Prüfsumme nicht, wird nichts installiert. Ende.
 
 Versionsnummern: Hotfix `+0.0.1`, mittleres Update `+0.1.0`, großes Update `+1.0.0`.
 
